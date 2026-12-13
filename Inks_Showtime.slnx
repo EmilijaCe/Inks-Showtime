@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="inks_showtime.client/inks_showtime.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Inks_Showtime.Server/Inks_Showtime.Server.csproj" />
+</Solution>

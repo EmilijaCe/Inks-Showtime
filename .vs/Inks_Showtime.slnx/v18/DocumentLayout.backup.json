@@ -1,0 +1,252 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\inks_showtime.client.esproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\inks_showtime.client.esproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|solutionrelative:inks_showtime.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.server\\endpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|solutionrelative:inks_showtime.server\\endpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\pages\\categoriespage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\pages\\categoriespage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\pages\\roomspage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\pages\\roomspage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\pages\\roomwaitingpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\pages\\roomwaitingpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\pages\\roomwritingpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\pages\\roomwritingpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.server\\models\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|solutionrelative:inks_showtime.server\\models\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.server\\auth\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|solutionrelative:inks_showtime.server\\auth\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\pages\\mainheader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\pages\\mainheader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.server\\auth\\authendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DF677E-F431-BEBD-F0A3-2A28C9DCB188}|Inks_Showtime.Server\\Inks_Showtime.Server.csproj|solutionrelative:inks_showtime.server\\auth\\authendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|c:\\users\\cemil\\documents\\inks_showtime\\inks_showtime.client\\src\\pages\\header.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBCCAB7E-DFE2-604A-004D-11BAC775EF22}|inks_showtime.client\\inks_showtime.client.esproj|solutionrelative:inks_showtime.client\\src\\pages\\header.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "inks_showtime.client",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\inks_showtime.client.esproj",
+              "RelativeDocumentMoniker": "inks_showtime.client\\inks_showtime.client.esproj",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\inks_showtime.client.esproj",
+              "RelativeToolTip": "inks_showtime.client\\inks_showtime.client.esproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-13T18:36:33.817Z",
+              "EditorCaption": "",
+              "OwnerCaption": "inks_showtime.client"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Program.cs",
+              "RelativeDocumentMoniker": "Inks_Showtime.Server\\Program.cs",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Program.cs",
+              "RelativeToolTip": "Inks_Showtime.Server\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T18:36:06.828Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Endpoints.cs",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Endpoints.cs",
+              "RelativeDocumentMoniker": "Inks_Showtime.Server\\Endpoints.cs",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Endpoints.cs",
+              "RelativeToolTip": "Inks_Showtime.Server\\Endpoints.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAQwJYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T17:15:39.461Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RoomsPage.jsx",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\RoomsPage.jsx",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\pages\\RoomsPage.jsx",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\RoomsPage.jsx",
+              "RelativeToolTip": "inks_showtime.client\\src\\pages\\RoomsPage.jsx",
+              "ViewState": "AgIAABYAAAAAAAAAAAAowCEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-09T19:16:13.041Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RoomWritingPage.jsx",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\RoomWritingPage.jsx",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\pages\\RoomWritingPage.jsx",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\RoomWritingPage.jsx",
+              "RelativeToolTip": "inks_showtime.client\\src\\pages\\RoomWritingPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-09T20:55:48.11Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AppUser.cs",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Auth\\AppUser.cs",
+              "RelativeDocumentMoniker": "Inks_Showtime.Server\\Auth\\AppUser.cs",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Auth\\AppUser.cs",
+              "RelativeToolTip": "Inks_Showtime.Server\\Auth\\AppUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:04:38.136Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RoomWaitingPage.jsx",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\RoomWaitingPage.jsx",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\pages\\RoomWaitingPage.jsx",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\RoomWaitingPage.jsx",
+              "RelativeToolTip": "inks_showtime.client\\src\\pages\\RoomWaitingPage.jsx",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwCEAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-09T09:07:55.857Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainHeader.jsx",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\MainHeader.jsx",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\pages\\MainHeader.jsx",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\MainHeader.jsx",
+              "RelativeToolTip": "inks_showtime.client\\src\\pages\\MainHeader.jsx",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-09T20:53:17.092Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CategoriesPage.jsx",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\CategoriesPage.jsx",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\pages\\CategoriesPage.jsx",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\CategoriesPage.jsx",
+              "RelativeToolTip": "inks_showtime.client\\src\\pages\\CategoriesPage.jsx",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwBwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-09T14:30:04.875Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Comment.cs",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Models\\Comment.cs",
+              "RelativeDocumentMoniker": "Inks_Showtime.Server\\Models\\Comment.cs",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Models\\Comment.cs",
+              "RelativeToolTip": "Inks_Showtime.Server\\Models\\Comment.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T15:48:11.406Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "App.css",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\App.css",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\App.css",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\App.css",
+              "RelativeToolTip": "inks_showtime.client\\src\\App.css",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEIAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-07T17:30:13.538Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Header.jsx",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\Header.jsx",
+              "RelativeDocumentMoniker": "inks_showtime.client\\src\\pages\\Header.jsx",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\inks_showtime.client\\src\\pages\\Header.jsx",
+              "RelativeToolTip": "inks_showtime.client\\src\\pages\\Header.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-09T14:30:04.381Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AuthEndpoints.cs",
+              "DocumentMoniker": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Auth\\AuthEndpoints.cs",
+              "RelativeDocumentMoniker": "Inks_Showtime.Server\\Auth\\AuthEndpoints.cs",
+              "ToolTip": "C:\\Users\\cemil\\Documents\\Inks_Showtime\\Inks_Showtime.Server\\Auth\\AuthEndpoints.cs",
+              "RelativeToolTip": "Inks_Showtime.Server\\Auth\\AuthEndpoints.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T09:10:44.991Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

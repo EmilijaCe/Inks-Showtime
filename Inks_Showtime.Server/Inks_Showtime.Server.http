@@ -1,0 +1,6 @@
+@Inks_Showtime.Server_HostAddress = https://localhost:5294
+
+GET {{Inks_Showtime.Server_HostAddress}}/api/categories
+Accept: application/json
+
+###
