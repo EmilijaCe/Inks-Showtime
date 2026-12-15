@@ -1,4 +1,6 @@
-﻿:root {
+﻿@import url('https://fonts.cdnfonts.com/css/qelrage');
+
+:root {
     --primary-bg-color: #F5E9E7;
     --secondary-bg-color: #8A9DB1;
     --primary-btn-color: #ECC5C6;
@@ -44,6 +46,12 @@ h2 {
 
 .categories {
     margin-top: 20px;
+}
+
+.title-text {
+    font-family: Qelrage;
+    font-size: 30px;
+    color: var(--header-text-color);
 }
 
 .room-grid {
