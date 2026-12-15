@@ -2,6 +2,7 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom'
+import { serverURL } from '../App.jsx';
 
 function LoginPage() {
     const [username, setUsername] = useState("");
@@ -11,7 +12,7 @@ function LoginPage() {
     async function Login() {
         const elem = document.getElementById("responsetext");
         if (username != "" && password != "") {
-            const response = await fetch(`https://localhost:5294/api/login`, {
+            const response = await fetch(`${serverURL}/api/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -22,7 +23,6 @@ function LoginPage() {
             if (response.ok) {
                 const access_token = await response.json();
                 window.sessionStorage.setItem('access_token', access_token.accessToken);
-                console.log(access_token.accessToken);
                 navigate('/categories');
             }
             else {

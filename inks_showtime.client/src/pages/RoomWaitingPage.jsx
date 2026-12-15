@@ -6,6 +6,9 @@ import Grid from '@mui/material/Grid';
 import UseAnimations from 'react-useanimations';
 import loading from 'react-useanimations/lib/loading';
 import Input from '@mui/material/Input';
+import { serverURL } from '../App.jsx';
+import ReloginModal from "@/pages/ReloginModal.jsx";
+import AlertModal from "@/pages/AlertModal.jsx";
 
 
 function RoomWaitingPage() {
@@ -16,9 +19,24 @@ function RoomWaitingPage() {
     const [topic, setTopic] = useState("");
     const [numPlayers, setNumPlayers] = useState(1);
     const [timeLimit, setTimeLimit] = useState(10);
+    const [relogin, setRelogin] = useState(false);
+    const [error, setError] = useState(null);
+
+    async function Relogin() {
+        const response = await fetch(`${serverURL}/api/refresh`, {
+            method: "POST",
+            credentials: "include"
+        });
+        if (response.ok) {
+            const token = await response.json();
+            window.sessionStorage.setItem("access_token", token.accessToken);
+        }
+        else setError("Failed to reload");
+        setRelogin(false);
+    }
 
     async function Save() {
-        const response = await fetch(`https://localhost:5294/api/categories/${id}/rooms/${rid}`, {
+        const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -34,7 +52,7 @@ function RoomWaitingPage() {
         const loadPost = async () => {
             setLoading(true);
 
-            const response = await fetch(`https://localhost:5294/api/categories/${id}/rooms/${rid}`);
+            const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}`);
             if (response.ok) {
                 setRoom(await response.json());
             }
@@ -76,11 +94,19 @@ function RoomWaitingPage() {
                         <div style={{ margin: 50 }} >
                             <Button color="pink" variant="contained" href={`/categories/${id}/rooms/${rid}/write`} size="large" >Start</Button>
                         </div>
+                        {
+                            relogin === true && (
+                                <ReloginModal onConfirm={Relogin} />
+                            )
+                        }
+                        {
+                            error != null && (
+                                <AlertModal text={`${error}`} onConfirm={() => setError(null)} />
+                            )
+                        }
                     </div>
                 )}
             </>
-            
-            
       </div>
 
   );

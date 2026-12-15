@@ -1,6 +1,8 @@
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import { useState } from 'react';
+import { serverURL } from '../App.jsx';
+
 function RegistrationPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
@@ -8,7 +10,7 @@ function RegistrationPage() {
     async function Register() {
         const elem = document.getElementById("responsetext");
         if (username != "" && password != "") {
-            const response = await fetch(`https://localhost:5294/api/register`, {
+            const response = await fetch(`${serverURL}/api/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

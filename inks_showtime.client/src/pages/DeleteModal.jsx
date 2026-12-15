@@ -1,20 +1,21 @@
-export default function DeleteModal({ title, text, onConfirm, onCancel }) {
+import Button from '@mui/material/Button';
+
+export default function DeleteModal({ text, onConfirm, onCancel }) {
     return (
         <div className="modal-overlay">
             <div className="modal" role="dialog" aria-modal="true">
-                <h2>{title}</h2>
                 <p>
                     {text}
                 </p>
                 <div className="modal-actions">
-                    <button type="button" className="secondary-button" onClick={onCancel}>
+                    <Button type="button" color="pink" variant="contained" className="secondary-button" onClick={onCancel}>
                         Cancel
-                    </button>
-                    <button type="button" className="danger-button" onClick={onConfirm}>
+                    </Button>
+                    <Button type="button" color="darkpinkwhitetext" variant="contained" className="danger-button" onClick={onConfirm}>
                         Delete
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>
-    )
+    );
 }

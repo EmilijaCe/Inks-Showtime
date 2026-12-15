@@ -1,10 +1,13 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import Button from '@mui/material/Button';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import UseAnimations from 'react-useanimations';
 import loading from 'react-useanimations/lib/loading';
+import { serverURL } from '../App.jsx';
+import ReloginModal from "@/pages/ReloginModal.jsx";
+import AlertModal from "@/pages/AlertModal.jsx";
 
 function RoomsPage() {
     const { id } = useParams();
@@ -14,10 +17,25 @@ function RoomsPage() {
     const [rooms, setRooms] = useState([]);
     const [textsComments, setTextsComments] = useState([]);
     const [comment, setComment] = useState("");
+    const [relogin, setRelogin] = useState(false);
+    const [error, setError] = useState(null);
+
+    async function Relogin() {
+        const response = await fetch(`${serverURL}/api/refresh`, {
+            method: "POST",
+            credentials: "include"
+        });
+        if (response.ok) {
+            const token = await response.json();
+            window.sessionStorage.setItem("access_token", token.accessToken);
+        }
+        else setError("Failed to reload");
+        setRelogin(false);
+    }
 
     async function PostComment(textId) {
         if (comment != "") {
-            const response = await fetch(`https://localhost:5294/api/categories/${id}/texts/${textId}/comments`, {
+            const response = await fetch(`${serverURL}/api/categories/${id}/texts/${textId}/comments`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -29,14 +47,14 @@ function RoomsPage() {
             if (response.ok) {
                 location.reload();
             }
-            else alert("Nepavyko");
+            else setError("Nepavyko");
         }
     }
 
     async function EnterRoom(roomId) {
         const currentRoom = rooms.find(room => room.id === roomId);
         if (currentRoom == null || currentRoom.users.length + 1 <= currentRoom.maxNumUsers) {
-            const response = await fetch(`https://localhost:5294/api/categories/${id}/rooms/${roomId}/enter`, {
+            const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${roomId}/enter`, {
                 method: "PUT",
                 headers: {
                     "Authorization": 'Bearer ' + window.sessionStorage.getItem("access_token")
@@ -46,22 +64,38 @@ function RoomsPage() {
             if (response.ok) {
                 navigate(`/categories/${id}/rooms/${roomId}/wait`);
             }
-            else alert("Failed to enter a room");
+            else setError("Failed to enter a room");
         }
-        else alert("Room is full");
+        else setError("Room is full");
 
     }
 
     async function LeaveRoom() {
-        const response = await fetch(`https://localhost:5294/api/categories/0/rooms/leave`, {
-            method: "PUT",
-            headers: {
-                "Authorization": 'Bearer ' + window.sessionStorage.getItem("access_token")
-            },
-            credentials: "include"
-        });
-        if (!response.ok) {
-            alert("Failed to leave a room");
+        if (window.sessionStorage.getItem("access_token") != null) {
+            var base64Url = window.sessionStorage.getItem("access_token").split('.')[1];
+            var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function (c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+
+            const expires = JSON.parse(jsonPayload)["exp"];
+            const current = Math.floor(Date.now() / 1000);
+
+            if (current >= expires) {
+                setRelogin(true);
+            }
+            else {
+                const response = await fetch(`${serverURL}/api/categories/0/rooms/leave`, {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": 'Bearer ' + window.sessionStorage.getItem("access_token")
+                    },
+                    credentials: "include"
+                });
+                if (!response.ok) {
+                    setError("Failed to leave a room");
+                }
+            }
         }
     }
 
@@ -72,7 +106,7 @@ function RoomsPage() {
     }
 
     async function CreateRoom() {
-        const response = await fetch(`https://localhost:5294/api/categories/${id}/rooms`, {
+        const response = await fetch(`${serverURL}/api/categories/${id}/rooms`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -82,14 +116,14 @@ function RoomsPage() {
         });
         if (response.ok) {
             const room = await response.json();
-            const response2 = await fetch(`https://localhost:5294/api/categories/${id}/rooms`);
+            const response2 = await fetch(`${serverURL}/api/categories/${id}/rooms`);
             if (response2.ok) {
                 setRooms(await response2.json());
             }
             EnterRoom(room.id);
             navigate(`/categories/${id}/rooms/${room.id}/wait`);
         }
-        else alert("Failed to create a new room");
+        else setError("Failed to create a new room");
     }
 
     useEffect(() => {
@@ -98,23 +132,23 @@ function RoomsPage() {
 
             LeaveRoom();
 
-            const response = await fetch(`https://localhost:5294/api/categories/${id}`);
+            const response = await fetch(`${serverURL}/api/categories/${id}`);
             if (response.ok) {
                 setCategory(await response.json());
             }
 
-            const response2 = await fetch(`https://localhost:5294/api/categories/${id}/rooms`);
+            const response2 = await fetch(`${serverURL}/api/categories/${id}/rooms`);
             if (response2.ok) {
                setRooms(await response2.json());
             }
 
-            const response3 = await fetch(`https://localhost:5294/api/categories/${id}/texts/comments`);
+            const response3 = await fetch(`${serverURL}/api/categories/${id}/texts/comments`);
             if (response3.ok) {
                 setTextsComments(await response3.json());
             }
 
             let timer = setInterval(async function () {
-                const response4 = await fetch(`https://localhost:5294/api/categories/${id}/rooms`);
+                const response4 = await fetch(`${serverURL}/api/categories/${id}/rooms`);
                 if (response4.ok) {
                     setRooms(await response4.json());
                 }
@@ -178,7 +212,7 @@ function RoomsPage() {
                                                         </div>
                                                         {text.comments.map((comment) => (
                                                             <div style={{ marginTop: 20 }} >
-                                                                <p>{comment.creationDate.substring(0, 10)} {comment.creationDate.substring(11, 16)}</p>
+                                                                <p>{comment.creationDate.substring(0, 10)} {comment.creationDate.substring(11, 16)} UTC</p>
                                                                 <TextField readonly multiline color="darkpink" className="readonlyTextFieldComment" style={{ width: "100%" }} value={`${comment.commentText}`} variant="filled" />
                                                             </div>
                                                         ))
@@ -193,6 +227,16 @@ function RoomsPage() {
                         </div>
                     )}
                 </div>
+                {
+                    relogin === true && (
+                        <ReloginModal onConfirm={Relogin} />
+                    )
+                }
+                {
+                    error != null && (
+                        <AlertModal text={`${error}`} onConfirm={() => setError(null)} />
+                    )
+                }
             </div>
         </>
     );
