@@ -65,17 +65,17 @@ builder.Services.AddAuthentication(options =>
 });
 
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy(name: "_myAllowSpecificOrigins",
-                      policy =>
-                      {
-                          // policy.WithOrigins("https://localhost:61636");
-                          // policy.WithHeaders("Content-Type", "Authorization");
-                          // policy.AllowCredentials();
-                          // policy.AllowAnyMethod();
-                      });
-});
+// builder.Services.AddCors(options =>
+// {
+//     options.AddPolicy(name: "_myAllowSpecificOrigins",
+//                       policy =>
+//                       {
+//                           // policy.WithOrigins("https://localhost:61636");
+//                           // policy.WithHeaders("Content-Type", "Authorization");
+//                           // policy.AllowCredentials();
+//                           // policy.AllowAnyMethod();
+//                       });
+// });
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -88,15 +88,19 @@ app.AddTextApi();
 app.AddCommentApi();
 app.AddRoomApi();
 app.AddAuthApi();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-app.UseCors("_myAllowSpecificOrigins");
+// app.UseCors("_myAllowSpecificOrigins");
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseHttpsRedirection();
+app.MapFallbackToFile("/index.html");
 
 
 app.Run();
