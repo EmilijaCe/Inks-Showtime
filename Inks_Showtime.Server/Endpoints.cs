@@ -30,14 +30,14 @@ public static class Endpoints
             //     pagedList.CreatePaginationMetadata(linkGenerator, httpContext, "Get Categories");
             // httpContext.Response.Headers.Append("Pagination", JsonSerializer.Serialize(metadata));
             return TypedResults.Ok(queryable.Select(cat => cat.ToDto()));
-        }).RequireCors("_myAllowSpecificOrigins").WithName("Get Categories");
+        }).WithName("Get Categories");//.RequireCors("_myAllowSpecificOrigins");
     
         categoryGroups.MapGet("/categories/{categoryId}", async (int categoryId, AppDbContext appDb) =>
         {
             Category? category = await appDb.category.FindAsync(categoryId);
             if (category == null || category.Deleted) return Results.NotFound();
             return TypedResults.Ok(category.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         categoryGroups.MapPost("/categories", [Authorize(Roles = Role.Administrator)] async (PostCategoryDto pc, 
             AppDbContext appDb, HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService) =>
@@ -63,7 +63,7 @@ public static class Endpoints
             appDb.category.Add(cat);
             await appDb.SaveChangesAsync();
             return TypedResults.Created($"api/categories/{cat.Id}", cat.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         categoryGroups.MapPut("/categories/{categoryId}", [Authorize(Roles = Role.Administrator)] async (int categoryId, 
             PutCategoryDto pc, AppDbContext appDb, HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService) =>
@@ -89,7 +89,7 @@ public static class Endpoints
             appDb.category.Update(category);
             await appDb.SaveChangesAsync();
             return TypedResults.Ok(category.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         categoryGroups.MapDelete("/categories/{categoryId}", [Authorize(Roles = Role.Administrator)] async (int categoryId, 
             AppDbContext appDb, HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService) =>
@@ -116,7 +116,7 @@ public static class Endpoints
             appDb.category.Update(category);
             await appDb.SaveChangesAsync();
             return TypedResults.NoContent();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     }
     
     
@@ -138,14 +138,14 @@ public static class Endpoints
                 pagedList.CreatePaginationMetadata(linkGenerator, httpContext, "Get Texts");
             httpContext.Response.Headers.Append("Pagination", JsonSerializer.Serialize(metadata));
             return TypedResults.Ok(pagedList.Select(text => text.ToDto()));
-        }).RequireCors("_myAllowSpecificOrigins").WithName("Get Texts");
+        });//.RequireCors("_myAllowSpecificOrigins").WithName("Get Texts");
     
         textGroups.MapGet("/texts/{textId}", async (int categoryId, int textId, AppDbContext appDb) =>
         {
             Text? text = await appDb.text.FindAsync(textId);
             if (text == null || text.CategoryId != categoryId || text.Deleted) return Results.NotFound();
             return TypedResults.Ok(text.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         textGroups.MapGet("/texts/comments", async (int categoryId, AppDbContext appDb, UserManager<AppUser> userManager) =>
         {
@@ -157,7 +157,7 @@ public static class Endpoints
             var texts = users.Join(texts2, user => user.Id, text => text.UserId, (user, text) => new { Id = text.Id, user.UserName, text.Title, Text = text.text, text.CurrentRoomId });
             return TypedResults.Ok(texts.GroupJoin(comments, text => text.Id, comment => comment.TextId,
                 (text, comments) => new { textId = text.Id, Text = text.Text, Title = text.Title, Username = text.UserName, text.CurrentRoomId, Comments = comments.Select(comm => comm.ToDto()) }));
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         textGroups.MapPost("/texts", [Authorize] async (int categoryId, PostTextDto pt, AppDbContext appDb, 
             UserManager<AppUser> userManager, HttpContext httpContext, SessionService sessionService, JwtTokenService jwtTokenService) =>
@@ -192,7 +192,7 @@ public static class Endpoints
             appDb.text.Add(text);
             await appDb.SaveChangesAsync();
             return TypedResults.Created($"/api/categories/{categoryId}/texts/{text.Id}", text.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         textGroups.MapPut("/texts/{textId}", [Authorize] async (int categoryId, int textId, PutTextDto pt, AppDbContext appDb,
             HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService) =>
@@ -221,7 +221,7 @@ public static class Endpoints
             appDb.text.Update(text);
             await appDb.SaveChangesAsync();
             return TypedResults.Ok(text.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     
         textGroups.MapDelete("/texts/{textId}", [Authorize(Roles = Role.Administrator)] async (int categoryId,
             int textId, AppDbContext appDb, HttpContext httpContext, SessionService sessionService, JwtTokenService jwtTokenService) =>
@@ -247,10 +247,11 @@ public static class Endpoints
             appDb.text.Update(text);
             await appDb.SaveChangesAsync();
             return TypedResults.NoContent();
-        }).RequireCors("_myAllowSpecificOrigins");
-        
+        });//.RequireCors("_myAllowSpecificOrigins");
+
         textGroups.MapPut("/texts/{textId}/vote", [Authorize] async (int categoryId, int textId, AppDbContext appDb,
-            HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService, UserManager<AppUser> userManager) =>
+            HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService,
+            UserManager<AppUser> userManager) =>
         {
             Text? text = await appDb.text.FindAsync(textId);
             if (text == null || text.CategoryId != categoryId || text.Deleted) return Results.NotFound();
@@ -259,24 +260,24 @@ public static class Endpoints
             AppUser? user = await userManager.FindByIdAsync(userid);
             if (user == null) return Results.NotFound();
             if (!user.IsRoomAdmin) return Results.Forbid();
-            
+
             if (!httpContext.Request.Cookies.TryGetValue("RefreshToken", out var refreshToken))
                 return Results.UnprocessableEntity();
-            
+
             if (!jwtTokenService.TryParseRefreshToken(refreshToken, out var claims))
                 return Results.UnprocessableEntity();
-    
+
             string? sessionId = claims.FindFirstValue("SessionId");
             if (string.IsNullOrWhiteSpace(sessionId)) return Results.UnprocessableEntity();
             Guid sessionIdAsGuid = Guid.Parse(sessionId);
             if (!await sessionService.IsSessionValidAsync(sessionIdAsGuid, refreshToken))
                 return Results.UnprocessableEntity();
-            
+
             text.CurrentRoomId = null;
             appDb.text.Update(text);
             await appDb.SaveChangesAsync();
             return TypedResults.Ok(text.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     }
 
 
@@ -299,7 +300,7 @@ public static class Endpoints
                 pagedList.CreatePaginationMetadata(linkGenerator, httpContext, "Get Comments");
             httpContext.Response.Headers.Append("Pagination", JsonSerializer.Serialize(metadata));
             return TypedResults.Ok(pagedList.Select(comm => comm.ToDto()));
-        }).RequireCors("_myAllowSpecificOrigins").WithName("Get Comments");
+        });//.RequireCors("_myAllowSpecificOrigins").WithName("Get Comments");
 
         commentGroups.MapGet("/comments/{commentId}", async (int categoryId, int textId, int commentId, AppDbContext appDb) =>
         {
@@ -308,7 +309,7 @@ public static class Endpoints
             Text? text = await appDb.text.FindAsync(textId);
             if (text == null || text.CategoryId != categoryId) return Results.NotFound();
             return TypedResults.Ok(comment.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         commentGroups.MapPost("/comments", [Authorize] async (int categoryId, int textId, PostCommentDto pt,
             AppDbContext appDb, UserManager<AppUser> userManager, HttpContext httpContext, SessionService sessionService,
@@ -347,7 +348,7 @@ public static class Endpoints
             appDb.comment.Add(comment);
             await appDb.SaveChangesAsync();
             return TypedResults.Created($"/api/categories/{categoryId}/texts/{textId}/comments/{comment.Id}", comment.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         commentGroups.MapPut("/comments/{commentId}", [Authorize] async (int categoryId, int textId, int commentId,
             PutCommentDto pt, AppDbContext appDb, HttpContext httpContext, SessionService sessionService, JwtTokenService jwtTokenService) =>
@@ -376,7 +377,7 @@ public static class Endpoints
             appDb.comment.Update(comment);
             await appDb.SaveChangesAsync();
             return TypedResults.Ok(comment.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         commentGroups.MapDelete("/comments/{commentId}", [Authorize(Roles = Role.Administrator)] async (int categoryId,
             int textId, int commentId, AppDbContext appDb, HttpContext httpContext, JwtTokenService jwtTokenService,
@@ -403,7 +404,7 @@ public static class Endpoints
             appDb.comment.Update(comment);
             await appDb.SaveChangesAsync();
             return TypedResults.NoContent();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     }
 
 
@@ -429,14 +430,14 @@ public static class Endpoints
             return TypedResults.Ok(pagedList.GroupJoin(users, room => room.Id, user => user.CurrentRoomId, 
                 (room, user) => new { Id = room.Id, MaxNumUsers = room.MaxNumUsers, TimeLimitMins = room.TimeLimitMins, CreationDate = room.CreationDate, Status = room.Status,
                 Users = user.Select(usr => new { Id = usr.Id, UserName = usr.UserName, Role = userManager.GetRolesAsync(usr).Result.First() })}));
-        }).RequireCors("_myAllowSpecificOrigins").WithName("Get Rooms");
+        });//.RequireCors("_myAllowSpecificOrigins").WithName("Get Rooms");
 
         roomGroups.MapGet("/rooms/{roomId}", async (int categoryId, int roomId, AppDbContext appDb) =>
         {
             Room? room = await appDb.room.FindAsync(roomId);
             if (room == null || room.CategoryId != categoryId) return Results.NotFound();
             return TypedResults.Ok(room.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
         
         roomGroups.MapGet("/rooms/{roomId}/texts", async (int categoryId, int roomId, AppDbContext appDb, UserManager<AppUser> userManager) =>
         {
@@ -446,7 +447,7 @@ public static class Endpoints
                 .Where(text => text.CategoryId == categoryId && text.CurrentRoomId == roomId && text.Deleted == false);
             var users = await userManager.Users.ToListAsync();
             return TypedResults.Ok(users.Join(texts, user => user.Id, text => text.UserId, (user, text) => new { text.Id, user.UserName, text.Title, Text = text.text, text.CurrentRoomId }));
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
         
         roomGroups.MapGet("/rooms/{roomId}/admin", [Authorize] async (int categoryId, int roomId, HttpContext httpContext, 
             AppDbContext appDb, UserManager<AppUser> userManager, JwtTokenService jwtTokenService, SessionService sessionService) =>
@@ -471,7 +472,7 @@ public static class Endpoints
             AppUser? user = await userManager.FindByIdAsync(userid);
             if (user == null) return Results.NotFound();
             return TypedResults.Ok(user.IsRoomAdmin);
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         roomGroups.MapPost("/rooms", [Authorize] async (int categoryId, AppDbContext appDb,
             UserManager<AppUser> userManager, HttpContext httpContext, SessionService sessionService, JwtTokenService jwtTokenService) =>
@@ -512,7 +513,7 @@ public static class Endpoints
             user.CurrentRoomId = room.Id;
             await userManager.UpdateAsync(user);
             return TypedResults.Created($"/api/categories/{categoryId}/rooms/{room.Id}", room.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         roomGroups.MapPut("/rooms/{roomId}", [Authorize] async (int categoryId, int roomId, PutRoomDto pt, AppDbContext appDb,
             HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService) =>
@@ -543,7 +544,7 @@ public static class Endpoints
             appDb.room.Update(room);
             await appDb.SaveChangesAsync();
             return TypedResults.Ok(room.ToDto());
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         roomGroups.MapDelete("/rooms/{roomId}", [Authorize(Roles = Role.Administrator)] async (int categoryId,
             int roomId, AppDbContext appDb, HttpContext httpContext, SessionService sessionService, JwtTokenService jwtTokenService,
@@ -573,7 +574,7 @@ public static class Endpoints
             appDb.room.Remove(room);
             await appDb.SaveChangesAsync();
             return TypedResults.NoContent();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         roomGroups.MapPut("/rooms/{roomId}/enter", [Authorize] async (int categoryId, int roomId, AppDbContext appDb,
             HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService, UserManager<AppUser> userManager) =>
@@ -601,7 +602,7 @@ public static class Endpoints
             user.CurrentRoomId = roomId;
             await userManager.UpdateAsync(user);
             return TypedResults.Ok();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
         roomGroups.MapPut("/rooms/leave", [Authorize] async (int categoryId, AppDbContext appDb,
             HttpContext httpContext, JwtTokenService jwtTokenService, SessionService sessionService, UserManager<AppUser> userManager) =>
@@ -636,7 +637,7 @@ public static class Endpoints
             user.IsRoomAdmin = false;
             await userManager.UpdateAsync(user);
             return TypedResults.Ok();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
     }
 
 
