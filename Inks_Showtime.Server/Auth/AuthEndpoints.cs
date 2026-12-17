@@ -19,7 +19,7 @@ public static class AuthEndpoints
             if (!createUserResult.Succeeded) return Results.UnprocessableEntity(createUserResult.Errors.First().Description);
             await userManager.AddToRoleAsync(newUser, Role.User);
             return Results.Created();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
         
         app.MapPost("api/login", async (UserManager<AppUser> userManager, LoginDto dto, 
             JwtTokenService jwtTokenService, HttpContext httpContext, SessionService sessionService) =>
@@ -47,7 +47,7 @@ public static class AuthEndpoints
             httpContext.Response.Cookies.Append("RefreshToken", refreshToken, cookieOptions);
             
             return Results.Ok(new SuccessfulLoginDto(accessToken));
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
         
         app.MapPost("api/refresh", async (UserManager<AppUser> userManager, JwtTokenService jwtTokenService, 
             HttpContext httpContext, SessionService sessionService) =>
@@ -83,7 +83,7 @@ public static class AuthEndpoints
             await sessionService.ExtendSessionAsync(sessionIdAsGuid, newRefreshToken, expiresAt);
             
             return Results.Ok(new SuccessfulLoginDto(accessToken));
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
         
         app.MapPost("api/logout", async (UserManager<AppUser> userManager, JwtTokenService jwtTokenService, 
             HttpContext httpContext, SessionService sessionService) =>
@@ -105,7 +105,7 @@ public static class AuthEndpoints
             httpContext.Response.Cookies.Delete("RefreshToken");
             
             return Results.Ok();
-        }).RequireCors("_myAllowSpecificOrigins");
+        });//.RequireCors("_myAllowSpecificOrigins");
 
     }
     
