@@ -70,10 +70,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy(name: "_myAllowSpecificOrigins",
                       policy =>
                       {
-                          policy.WithOrigins("https://localhost:61636");
-                          policy.WithHeaders("Content-Type", "Authorization");
-                          policy.AllowCredentials();
-                          policy.AllowAnyMethod();
+                          // policy.WithOrigins("https://localhost:61636");
+                          // policy.WithHeaders("Content-Type", "Authorization");
+                          // policy.AllowCredentials();
+                          // policy.AllowAnyMethod();
                       });
 });
 builder.Services.AddAuthorization();

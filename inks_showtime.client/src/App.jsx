@@ -15,7 +15,7 @@ import RoomVotingPage from './pages/RoomVotingPage'
 import './App.css'
 
 export const clientURL = "https://localhost:61636";
-export const serverURL = "https://localhost:5294";
+export const serverURL = "";
 
 const theme = createTheme({
     palette: {
