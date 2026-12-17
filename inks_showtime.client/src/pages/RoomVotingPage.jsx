@@ -5,8 +5,10 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import UseAnimations from 'react-useanimations';
 import loading from 'react-useanimations/lib/loading';
-import Input from '@mui/material/Input';
 import { serverURL } from '../App.jsx';
+import Radio from '@mui/material/Radio';
+import AlertModal from "@/pages/AlertModal.jsx";
+import ReloginModal from "@/pages/ReloginModal.jsx";
 
 
 function RoomVotingPage() {
@@ -14,9 +16,28 @@ function RoomVotingPage() {
   const { rid } = useParams();
   const [loadingg, setLoading] = useState(true);
   const [room, setRoom] = useState([]);
-  const [topic, setTopic] = useState("");
-  const [numPlayers, setNumPlayers] = useState(1);
-  const [timeLimit, setTimeLimit] = useState(10);
+  const [texts, setTexts] = useState([]);
+  const [error, setError] = useState(null);
+  const [selectedValue, setSelectedValue] = React.useState(null);
+  const [isAdmin, setIsAdmin] = useState(null);
+  const [winner, setWinner] = useState(null);
+  const [relogin, setRelogin] = useState(false);
+  
+  let previousTexts = null;
+
+  async function IsAdmin() {
+    const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}/admin`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": 'Bearer ' + window.sessionStorage.getItem("access_token")
+      },
+      credentials: "include"
+    });
+    if (response.ok) {
+      setIsAdmin(await response.json());
+    }
+  }
 
   async function Relogin() {
     const response = await fetch(`${serverURL}/api/refresh`, {
@@ -27,77 +48,167 @@ function RoomVotingPage() {
       const token = await response.json();
       window.sessionStorage.setItem("access_token", token.accessToken);
     }
-    else alert("Failed to reload");
+    else setError("Failed to reload");
     setRelogin(false);
   }
 
-  async function Save() {
-    const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": 'Bearer ' + window.sessionStorage.getItem("access_token")
-      },
-      credentials: "include",
-      body: `{ "maxNumUsers": ${numPlayers}, "timeLimitMins": ${timeLimit}, "status": "Waiting", "currentTopic": "${topic}" }`
-    });
+  async function FinishVoting() {
+    const tid = selectedValue;
+    if (tid == null) setError("Please select a text to vote for");
+    else {
+      const response = await fetch(`${serverURL}/api/categories/${id}/texts/${tid}/vote`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": 'Bearer ' + window.sessionStorage.getItem("access_token")
+        },
+        credentials: "include"
+      });
+      if (response.ok) {
+        setError("Voted!");
+        
+      }
+      else setError("Failed to vote");
+    }
+
   }
-
-
+  
   useEffect(() => {
     const loadPost = async () => {
       setLoading(true);
 
-      const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}`);
-      if (response.ok) {
-        setRoom(await response.json());
+      if (window.sessionStorage.getItem("access_token") != null) {
+        var base64Url = window.sessionStorage.getItem("access_token").split('.')[1];
+        var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function (c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+
+        const expires = JSON.parse(jsonPayload)["exp"];
+        const current = Math.floor(Date.now() / 1000);
+
+        if (current >= expires) {
+          setRelogin(true);
+        }
+        else {
+          const response = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}`);
+          if (response.ok) {
+            setRoom(await response.json());
+            const response2 = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}/texts`);
+            if (response2.ok) {
+              const t = await response2.json()
+              setTexts(t);
+              previousTexts = t;
+              IsAdmin();
+            }
+            else setError("Failed to get texts info");
+          }
+          else setError("Failed to get room info");
+        }
       }
+      else setRelogin(true);
+
+      let timer = setInterval(async function () {
+        const response4 = await fetch(`${serverURL}/api/categories/${id}/rooms/${rid}/texts`);
+        if (response4.ok) {
+          const textscurrent = await response4.json();
+          if (previousTexts !== null  && textscurrent.length !== previousTexts.length) {
+            for (let i = 0; i < previousTexts.length; i++) {
+              if (textscurrent[i] === undefined || textscurrent[i].id !== previousTexts[i].id) {
+                setWinner(previousTexts[i]);
+              }
+            }
+          }
+          previousTexts = textscurrent;
+          
+        }
+      }, 5000);
 
       setLoading(false);
     };
 
     loadPost();
   }, [id, rid]);
-
-  return (
-      <div className="categories" >
-        <>
-          {loadingg ? (
-              <UseAnimations animation={loading} size={32} />
-          ) : (
-              <div>
+  
+  if (isAdmin === null) {
+    return (<UseAnimations animation={loading} size={32} />);
+  }
+  else if (isAdmin === true) {
+    return (
+        <div className="categories" >
+          <>
+            {loadingg ? (
+                <UseAnimations animation={loading} size={32} />
+            ) : (
                 <div>
-                  <p>Topic</p>
-                  <TextField onChange={(e) => setTopic(e.target.value)} id="titleid" multiline color="darkpink" rows="1" style={{ width: "50%" }} />
-                </div>
-                <div style={{ marginTop: 30 }} >
-                  <Grid container spacing={4}>
-                    <Grid size={6} style={{ display: "flex", justifyContent: "right", alignItems: "center" }} >
-                      <p style={{ margin: 10, fontSize: 20 }} >Time limit:</p>
-                      <Input onChange={(e) => setTimeLimit(e.target.value)} id="minutes" type="number" inputProps={{ min: 2, max: 20 }} color="darkpink" style={{ width: "20vh" }} defaultValue={ `${timeLimit}` } />
-                    </Grid>
-                    <Grid size={6} style={{ display: "flex", justifyContent: "left", alignItems: "center" }}>
-                      <p style={{ margin: 10, fontSize: 20 }} >Player limit:</p>
-                      <Input onChange={(e) => setNumPlayers(e.target.value)} id="players" type="number" inputProps={{ min: 2, max: 20 }} color="darkpink" style={{ width: "20vh" }} defaultValue={`${numPlayers}`} />
+                  <div>
+                    <h1>Topic: {room.currentTopic}</h1>
+                  </div>
+                  <Grid container spacing={1} style={{marginBottom: 40, marginTop: 30 }} >
+                    <Grid size={12}>
+                      <div className="room-grid">
+                        {texts.map((text) => (
+                            <div>
+                              <p style={{ fontSize: 14 }} >Author: {text.userName}</p>
+                              <TextField readonly multiline color="darkpink" className="readonlyTextField" style={{ width: "100%" }} value={`${text.title}\n\n${text.text}`} variant="filled" />
+                              <Radio color="darkpink" checked={selectedValue === text.id} onChange={() => setSelectedValue(text.id)} />
+                            </div>
+                        ))
+                        }
+                      </div>
                     </Grid>
                   </Grid>
+
+                  <div style={{ margin: 20 }} >
+                    <Button color="darkpinkwhitetext" variant="contained" onClick={FinishVoting} size="small" >Vote</Button>
+                  </div>
+
+                  { winner !== null && (
+                  <div>
+                    <h2>The winner of this round is {winner.userName}</h2>
+                    <Button color="darkpinkwhitetext" variant="contained" href={`/categories/${id}`} size="small" >Exit room</Button>
+                  </div>
+                      )}
+
                 </div>
-
-                <div style={{ margin: 20 }} >
-                  <Button color="darkpinkwhitetext" variant="contained" onClick={Save} size="small" >Save</Button>
-                </div>
-
-                <div style={{ margin: 50 }} >
-                  <Button color="pink" variant="contained" href={`/categories/${id}/rooms/${rid}/write`} size="large" >Start</Button>
-                </div>
-              </div>
-          )}
-        </>
-
-
-      </div>
-
-  );
+            )}
+          </>
+          {
+              error != null && (
+                  <AlertModal text={`${error}`} onConfirm={() => setError(null)} />
+              )
+          }
+          {
+              relogin === true && (
+                  <ReloginModal onConfirm={Relogin} />
+              )
+          }
+        </div>
+    );
+  }
+  else {
+    return (
+        <div className="categories">
+          
+          {
+            winner == null ? (
+                <h2>Wait for voting results...</h2>
+              ) : (
+                  <div>
+                    <h2>The winner of this round is {winner.userName}</h2>
+                    <Button color="darkpinkwhitetext" variant="contained" href={`/categories/${id}`} size="small" >Exit room</Button>
+                  </div>
+              ) 
+          }
+          {
+              relogin === true && (
+                  <ReloginModal onConfirm={Relogin} />
+              )
+          }
+        </div>
+    );
+  }
+  
 }
 
 export default RoomVotingPage;

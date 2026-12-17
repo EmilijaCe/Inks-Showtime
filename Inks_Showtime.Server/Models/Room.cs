@@ -17,6 +17,6 @@ public class Room
 
     public Endpoints.RoomDto ToDto()
     {
-        return new Endpoints.RoomDto(Id, MaxNumUsers, TimeLimitMins, CreationDate, CurrentTopic, CategoryId);
+        return new Endpoints.RoomDto(Id, MaxNumUsers, TimeLimitMins, CreationDate, CurrentTopic, CategoryId, Status);
     }
 }

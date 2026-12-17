@@ -116,7 +116,7 @@ function CategoriesPage() {
     useEffect(() => {
         const loadPost = async () => {
             setLoading(true);
-            LeaveRoom();
+            await LeaveRoom();
 
             const response = await fetch(`${serverURL}/api/categories`);
             setCategories(await response.json());
@@ -153,7 +153,7 @@ function CategoriesPage() {
                                                     }}>
                                                 delete
                                             </Button>
-                                        ) : (null) 
+                                        ) : null
                                         }
                                     </div>
                                 ))
@@ -181,7 +181,7 @@ function CategoriesPage() {
                                             </Button>
                                         </div>
                                     </div>
-                                ) : (null)
+                                ) : null
                             }
                         </div>
                     )}
