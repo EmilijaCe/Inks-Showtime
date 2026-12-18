@@ -96,9 +96,8 @@ public static class Endpoints
         {
             Category? category = await appDb.category.FindAsync(categoryId);
             if (category == null || category.Deleted) return Results.NotFound();
-            bool hasTexts = appDb.text.Any(text => text.CategoryId == categoryId);
-            bool hasRooms = appDb.room.Any(room => room.CategoryId == categoryId);
-            if (hasTexts || hasRooms) return Results.UnprocessableEntity();
+            bool hasTexts = appDb.text.Any(text => text.CategoryId == categoryId && text.Deleted == false);
+            if (hasTexts) return Results.UnprocessableEntity();
             
             if (!httpContext.Request.Cookies.TryGetValue("RefreshToken", out var refreshToken))
                 return Results.UnprocessableEntity();
@@ -228,7 +227,7 @@ public static class Endpoints
         {
             Text? text = await appDb.text.FindAsync(textId);
             if (text == null || text.CategoryId != categoryId || text.Deleted) return Results.NotFound();
-            bool hasComments = appDb.comment.Any(comm => comm.TextId == textId);
+            bool hasComments = appDb.comment.Any(comm => comm.TextId == textId && comm.Deleted == false);
             if (hasComments) return Results.UnprocessableEntity();
             
             if (!httpContext.Request.Cookies.TryGetValue("RefreshToken", out var refreshToken))
