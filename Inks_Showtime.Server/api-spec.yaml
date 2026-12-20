@@ -846,6 +846,133 @@ paths:
           description: User not found.
         '422':
           description: Invalid refresh token or session.
+    
+  /api/register:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user
+      description: Creates a new user account and assigns the default User role.
+      operationId: registerUser
+      security: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDto'
+            example:
+              username: john
+              password: Password123!
+      responses:
+        '201':
+          description: User successfully registered.
+        '422':
+          description: Username already taken or registration failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+              examples:
+                usernameTaken:
+                  value: Username already taken
+                registrationFailed:
+                  value: Password does not meet requirements.
+
+  /api/login:
+    post:
+      tags:
+        - Authentication
+      summary: Login
+      description: Authenticates a user, creates a session, returns a JWT access token, and sets an HTTP-only refresh token cookie.
+      operationId: loginUser
+      security: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDto'
+            example:
+              userName: john
+              password: Password123!
+      responses:
+        '200':
+          description: Authentication successful. Access token returned and refresh token stored in an HTTP-only cookie.
+          headers:
+            Set-Cookie:
+              description: HTTP-only RefreshToken cookie containing the refresh token.
+              schema:
+                type: string
+                example: RefreshToken=eyJhbGciOiJIUzI1NiJ9...; HttpOnly; SameSite=Lax
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessfulLoginDto'
+              example:
+                accessToken: eyJhbGciOiJIUzI1NiJ9...
+        '404':
+          description: User does not exist.
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: User does not exist
+        '422':
+          description: Incorrect username or password.
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Username or password is incorrect
+  
+  /api/refresh:
+    post:
+      tags:
+        - Authentication
+      summary: Refresh access token
+      description: Validates the refresh token cookie and session, generates a new access token and refresh token, and extends the existing session.
+      operationId: refreshToken
+      security:
+        - RefreshTokenCookie: [ ]
+      responses:
+        '200':
+          description: Tokens successfully refreshed.
+          headers:
+            Set-Cookie:
+              description: Updated HTTP-only refresh token cookie.
+              schema:
+                type: string
+                example: RefreshToken=eyJhbGciOiJIUzI1NiJ9...; HttpOnly; SameSite=Lax
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessfulLoginDto'
+              example:
+                accessToken: eyJhbGciOiJIUzI1NiJ9...
+        '422':
+          description: Refresh token missing, invalid, session invalid, or user not found.
+
+  /api/logout:
+    post:
+      tags:
+        - Authentication
+      summary: Logout
+      description: Invalidates the current session and deletes the refresh token cookie.
+      operationId: logoutUser
+      security:
+        - RefreshTokenCookie: [ ]
+      responses:
+        '200':
+          description: Successfully logged out.
+          headers:
+            Set-Cookie:
+              description: Deletes the RefreshToken cookie.
+              schema:
+                type: string
+                example: RefreshToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT
+        '422':
+          description: Refresh token missing, invalid, or associated user not found.
 
 components:
 
@@ -856,6 +983,12 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: JWT access token used for authentication.
+      
+    RefreshTokenCookie:
+      type: apiKey
+      in: cookie
+      name: RefreshToken
+      description: HTTP-only refresh token cookie issued by the login endpoint.
 
   parameters:
 
@@ -1332,6 +1465,48 @@ components:
             - integer
             - 'null'
           format: int32
+    
+    UserDto:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          description: Desired username.
+          example: john
+        password:
+          type: string
+          format: password
+          description: User password.
+          example: Password123!
+
+    LoginDto:
+      type: object
+      required:
+        - userName
+        - password
+      properties:
+        userName:
+          type: string
+          description: Registered username.
+          example: john
+        password:
+          type: string
+          format: password
+          description: Account password.
+          example: Password123!
+
+    SuccessfulLoginDto:
+      type: object
+      required:
+        - accessToken
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token used to authenticate protected API requests.
+          example: eyJhbGciOiJIUzI1NiJ9...
 
     PaginationMetadata:
       type: object
