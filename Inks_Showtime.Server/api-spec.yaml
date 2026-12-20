@@ -656,6 +656,8 @@ paths:
       summary: Create room
       description: Creates a room in the specified category and assigns the authenticated user as its room administrator.
       operationId: createRoom
+      security:
+        - bearerAuth: [ ]
       parameters:
         - $ref: '#/components/parameters/CategoryId'
       responses:
@@ -704,6 +706,8 @@ paths:
       summary: Update room
       description: Updates the maximum number of users, time limit, current topic, and room status.
       operationId: updateRoom
+      security:
+        - bearerAuth: [ ]
       parameters:
         - $ref: '#/components/parameters/CategoryId'
         - $ref: '#/components/parameters/RoomId'
@@ -781,6 +785,8 @@ paths:
       summary: Check room administrator status
       description: Returns whether the authenticated user is a room administrator.
       operationId: getRoomAdminStatus
+      security:
+        - bearerAuth: [ ]
       parameters:
         - $ref: '#/components/parameters/CategoryId'
         - $ref: '#/components/parameters/RoomId'
@@ -805,6 +811,8 @@ paths:
       summary: Enter room
       description: Assigns the authenticated user to the specified room.
       operationId: enterRoom
+      security:
+        - bearerAuth: [ ]
       parameters:
         - $ref: '#/components/parameters/CategoryId'
         - $ref: '#/components/parameters/RoomId'
@@ -825,6 +833,8 @@ paths:
       summary: Leave room
       description: Removes the authenticated user from their current room. If the user was the room administrator, another user in the room may be promoted.
       operationId: leaveRoom
+      security:
+        - bearerAuth: [ ]
       parameters:
         - $ref: '#/components/parameters/CategoryId'
       responses:
