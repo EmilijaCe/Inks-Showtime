@@ -24,12 +24,12 @@ public static class Endpoints
             LinkGenerator linkGenerator, HttpContext httpContext, AppDbContext appDb) =>
         {
             IQueryable<Category> queryable = appDb.category.AsQueryable().Where(cat => cat.Deleted == false).OrderBy(cat => cat.CreationDate);
-            // PagedList<Category> pagedList = await PagedList<Category>
-            //     .CreateAsync(queryable, searchParameters.PageNumber!.Value, searchParameters.PageSize!.Value);
-            // PaginationMetadata metadata =
-            //     pagedList.CreatePaginationMetadata(linkGenerator, httpContext, "Get Categories");
-            // httpContext.Response.Headers.Append("Pagination", JsonSerializer.Serialize(metadata));
-            return TypedResults.Ok(queryable.Select(cat => cat.ToDto()));
+            PagedList<Category> pagedList = await PagedList<Category>
+                 .CreateAsync(queryable, searchParameters.PageNumber!.Value, searchParameters.PageSize!.Value);
+            PaginationMetadata metadata =
+            pagedList.CreatePaginationMetadata(linkGenerator, httpContext, "Get Categories");
+            httpContext.Response.Headers.Append("Pagination", JsonSerializer.Serialize(metadata));
+            return TypedResults.Ok(pagedList.Select(cat => cat.ToDto()));
         }).WithName("Get Categories");//.RequireCors("_myAllowSpecificOrigins");
     
         categoryGroups.MapGet("/categories/{categoryId}", async (int categoryId, AppDbContext appDb) =>

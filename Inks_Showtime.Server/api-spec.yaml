@@ -1,0 +1,1341 @@
+openapi: 3.1.0
+info:
+  title: Inks Showtime API
+  version: 1.0.0
+  description: An API for managing categories, texts, comments and rooms of the Ink's Showtime website
+servers:
+  - url: https://inks-showtime-c3e2g6cwfhd9byec.austriaeast-01.azurewebsites.net/
+paths:
+  /api/categories:
+
+    get:
+      tags:
+        - Categories
+      summary: Get all categories
+      description: |
+        Returns a paginated list of all non-deleted categories,
+        ordered by creation date.
+        
+        Pagination information is returned in the Pagination response header.
+      operationId: getCategories
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          headers:
+            Pagination:
+              description: JSON-serialized pagination metadata
+              schema:
+                $ref: '#/components/schemas/PaginationMetadata'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryDto'
+
+    post:
+      tags:
+        - Categories
+      summary: Create a category
+      description: |
+        Creates a new category.
+        
+        Requires the Administrator role and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: createCategory
+      security:
+        - bearerAuth: []
+      x-required-role: Administrator
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostCategoryDto'
+      responses:
+        '201':
+          description: Category created successfully
+          headers:
+            Location:
+              description: URI of the created category
+              schema:
+                type: string
+                example: /api/categories/1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryDto'
+        '401':
+          description: Authentication required or invalid access token
+        '403':
+          description: User does not have the Administrator role
+        '422':
+          description: |
+            Refresh token is missing or invalid, session is invalid,
+            or request validation failed.
+
+  /api/categories/{categoryId}:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+
+    get:
+      tags:
+        - Categories
+      summary: Get a category by ID
+      description: Returns a category if it exists and has not been deleted.
+      operationId: getCategory
+      responses:
+        '200':
+          description: Category retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryDto'
+        '404':
+          description: Category not found
+
+    put:
+      tags:
+        - Categories
+      summary: Update a category
+      description: |
+        Updates the description of an existing category.
+        
+        Requires the Administrator role and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: updateCategory
+      security:
+        - bearerAuth: []
+      x-required-role: Administrator
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutCategoryDto'
+      responses:
+        '200':
+          description: Category updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryDto'
+        '401':
+          description: Authentication required or invalid access token
+        '403':
+          description: User does not have the Administrator role
+        '404':
+          description: Category not found or already deleted
+        '422':
+          description: |
+            Refresh token is missing or invalid, session is invalid,
+            or request validation failed.
+
+    delete:
+      tags:
+        - Categories
+      summary: Delete a category
+      description: |
+        Soft-deletes an existing category by setting its Deleted
+        property to true.
+
+        A category cannot be deleted while it contains non-deleted texts.
+
+        Requires the Administrator role and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: deleteCategory
+      security:
+        - bearerAuth: []
+      x-required-role: Administrator
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      responses:
+        '204':
+          description: Category successfully deleted
+        '401':
+          description: Authentication required or invalid access token
+        '403':
+          description: User does not have the Administrator role
+        '404':
+          description: Category not found or already deleted
+        '422':
+          description: |
+            Category contains non-deleted texts, refresh token is missing
+            or invalid, or session validation failed.
+
+  /api/categories/{categoryId}/texts:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+
+    get:
+      tags:
+        - Texts
+      summary: Get all texts in a category
+      description: |
+        Returns a paginated list of non-deleted texts belonging
+        to the specified category, ordered by creation date.
+
+        Pagination metadata is returned in the Pagination response header.
+      operationId: getTexts
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Texts retrieved successfully
+          headers:
+            Pagination:
+              description: JSON-serialized pagination metadata
+              schema:
+                $ref: '#/components/schemas/PaginationMetadata'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TextDto'
+        '404':
+          description: Category not found
+
+    post:
+      tags:
+        - Texts
+      summary: Create a text
+      description: |
+        Creates a new text in the specified category.
+
+        The author is determined from the subject claim of the
+        authenticated user's JWT.
+
+        The category and specified room must exist.
+
+        Requires authentication and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: createText
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostTextDto'
+      responses:
+        '201':
+          description: Text created successfully
+          headers:
+            Location:
+              description: URI of the created text
+              schema:
+                type: string
+                example: /api/categories/1/texts/10
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TextDto'
+        '401':
+          description: Authentication required or invalid access token
+        '404':
+          description: Category, room, or authenticated user not found
+        '422':
+          description: |
+            Refresh token is missing or invalid, session validation failed,
+            or request validation failed.
+
+  /api/categories/{categoryId}/texts/comments:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+
+    get:
+      tags:
+        - Texts
+      summary: Get texts with their comments
+      description: |
+        Returns all non-deleted texts in the specified category,
+        including their authors, current room identifiers, and
+        associated non-deleted comments.
+
+        Texts are joined with users using UserId.
+        Comments are grouped by TextId.
+
+        This endpoint does not apply pagination.
+      operationId: getTextsWithComments
+      responses:
+        '200':
+          description: Texts and associated comments retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TextWithComments'
+                  
+        '404':
+          description: Category not found
+
+  /api/categories/{categoryId}/texts/{textId}:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/TextId'
+
+    get:
+      tags:
+        - Texts
+      summary: Get a text by ID
+      description: |
+        Returns a text if it exists, belongs to the specified
+        category, and has not been deleted.
+      operationId: getText
+      responses:
+        '200':
+          description: Text retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TextDto'
+        '404':
+          description: Text not found or does not belong to the category
+
+    put:
+      tags:
+        - Texts
+      summary: Update a text
+      description: |
+        Updates the title, content, and current room of an existing text.
+
+        Only the author of the text is permitted to update it.
+
+        Requires authentication and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: updateText
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutTextDto'
+      responses:
+        '200':
+          description: Text updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TextDto'
+        '401':
+          description: Authentication required or invalid access token
+        '403':
+          description: Authenticated user is not the text author
+        '404':
+          description: Text not found or does not belong to the category
+        '422':
+          description: |
+            Refresh token is missing or invalid, session validation failed,
+            or request validation failed.
+
+    delete:
+      tags:
+        - Texts
+      summary: Delete a text
+      description: |
+        Soft-deletes a text by setting its Deleted property to true.
+
+        A text cannot be deleted while it has non-deleted comments.
+
+        Requires the Administrator role and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: deleteText
+      security:
+        - bearerAuth: []
+      x-required-role: Administrator
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      responses:
+        '204':
+          description: Text successfully deleted
+        '401':
+          description: Authentication required or invalid access token
+        '403':
+          description: User does not have the Administrator role
+        '404':
+          description: Text not found or does not belong to the category
+        '422':
+          description: |
+            Text has non-deleted comments, refresh token is missing
+            or invalid, or session validation failed.
+
+
+  /api/categories/{categoryId}/texts/{textId}/vote:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/TextId'
+
+    put:
+      tags:
+        - Texts
+      summary: Vote to remove a text from its room
+      description: |
+        Removes the text from its current room by setting CurrentRoomId
+        to null. This can be interpreted as choosing the winning text from a room.
+
+        Only authenticated users with the IsRoomAdmin property set
+        to true can perform this operation.
+
+        Requires a valid RefreshToken cookie associated with an
+        active session.
+
+      operationId: voteText
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      responses:
+        '200':
+          description: Text successfully removed from its current room
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TextDto'
+        '401':
+          description: Authentication required or invalid access token
+        '403':
+          description: User is not a room administrator
+        '404':
+          description: Text or authenticated user not found
+        '422':
+          description: |
+            Refresh token is missing or invalid, or session validation failed.
+
+  /api/categories/{categoryId}/texts/{textId}/comments:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/TextId'
+
+    get:
+      tags:
+        - Comments
+      summary: Get all comments for a text
+      description: |
+        Returns a paginated list of non-deleted comments associated
+        with the specified text.
+
+        Comments are ordered by creation date.
+
+        Pagination metadata is returned in the Pagination response header.
+
+        Both the text and category must exist.
+      operationId: getComments
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Comments retrieved successfully
+          headers:
+            Pagination:
+              description: JSON-serialized pagination metadata
+              schema:
+                $ref: '#/components/schemas/PaginationMetadata'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CommentDto'
+
+        '404':
+          description: Text or category not found
+
+    post:
+      tags:
+        - Comments
+      summary: Create a comment
+      description: |
+        Creates a comment associated with the specified text.
+
+        The comment author is determined automatically from the
+        authenticated user's JWT subject claim.
+
+        The author cannot be specified in the request body.
+
+        Requires authentication and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: createComment
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostCommentDto'
+      responses:
+        '201':
+          description: Comment created successfully
+          headers:
+            Location:
+              description: URI of the newly created comment
+              schema:
+                type: string
+                example: /api/categories/1/texts/10/comments/20
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentDto'
+
+        '401':
+          description: Authentication required or invalid access token
+
+        '404':
+          description: Text, category association, or authenticated user not found
+
+        '422':
+          description: |
+            Refresh token is missing or invalid, session validation failed,
+            or request validation failed.
+
+  /api/categories/{categoryId}/texts/{textId}/comments/{commentId}:
+
+    parameters:
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/TextId'
+      - $ref: '#/components/parameters/CommentId'
+
+    get:
+      tags:
+        - Comments
+      summary: Get a comment by ID
+      description: |
+        Retrieves a comment if it exists, belongs to the specified
+        text, and has not been deleted.
+
+        The text must also belong to the specified category.
+      operationId: getComment
+      responses:
+        '200':
+          description: Comment retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentDto'
+
+        '404':
+          description: Comment, text, or category association not found
+
+    put:
+      tags:
+        - Comments
+      summary: Update a comment
+      description: |
+        Updates the content of an existing comment.
+
+        Only the author of the comment is allowed to update it.
+
+        Requires authentication and a valid RefreshToken cookie
+        associated with an active session.
+      operationId: updateComment
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutCommentDto'
+      responses:
+        '200':
+          description: Comment updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentDto'
+
+        '401':
+          description: Authentication required or invalid access token
+
+        '403':
+          description: Authenticated user is not the comment author
+
+        '404':
+          description: Comment, text, or category association not found
+
+        '422':
+          description: |
+            Refresh token is missing or invalid, session validation failed,
+            or request validation failed.
+
+    delete:
+      tags:
+        - Comments
+      summary: Delete a comment
+      description: |
+        Soft-deletes a comment by setting its Deleted property to true.
+
+        Only users with the Administrator role are allowed to perform
+        this operation.
+
+        Requires a valid RefreshToken cookie associated with an active session.
+      operationId: deleteComment
+      security:
+        - bearerAuth: []
+      x-required-role: Administrator
+      parameters:
+        - $ref: '#/components/parameters/RefreshToken'
+      responses:
+        '204':
+          description: Comment successfully deleted
+
+        '401':
+          description: Authentication required or invalid access token
+
+        '403':
+          description: User does not have the Administrator role
+
+        '404':
+          description: Comment, text, or category association not found
+
+        '422':
+          description: |
+            Refresh token is missing or invalid, or session validation failed.
+
+  /api/categories/{categoryId}/rooms:
+    get:
+      tags:
+        - Rooms
+      summary: Get rooms
+      description: Returns a paginated list of rooms belonging to a category, including their users.
+      operationId: getRooms
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of rooms successfully retrieved.
+          headers:
+            Pagination:
+              description: JSON serialized pagination metadata.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomWithUsers'
+                  
+        '404':
+          description: Category not found.
+
+    post:
+      tags:
+        - Rooms
+      summary: Create room
+      description: Creates a room in the specified category and assigns the authenticated user as its room administrator.
+      operationId: createRoom
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+      responses:
+        '201':
+          description: Room successfully created.
+          headers:
+            Location:
+              description: URI of the created room.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDto'
+        '401':
+          description: Authentication required.
+        '404':
+          description: Category or user not found.
+        '422':
+          description: Invalid refresh token or session.
+
+  /api/categories/{categoryId}/rooms/{roomId}:
+    get:
+      tags:
+        - Rooms
+      summary: Get room by ID
+      description: Retrieves a specific room within a category.
+      operationId: getRoomById
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: Room successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDto'
+        '404':
+          description: Room or category relationship not found.
+
+    put:
+      tags:
+        - Rooms
+      summary: Update room
+      description: Updates the maximum number of users, time limit, current topic, and room status.
+      operationId: updateRoom
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutRoomDto'
+      responses:
+        '200':
+          description: Room successfully updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDto'
+        '401':
+          description: Authentication required.
+        '404':
+          description: Room not found.
+        '422':
+          description: Invalid refresh token or session.
+
+    delete:
+      tags:
+        - Rooms
+      summary: Delete room
+      description: Deletes a room if it contains no texts and no users.
+      operationId: deleteRoom
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '204':
+          description: Room successfully deleted.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Administrator role required.
+        '404':
+          description: Room not found.
+        '422':
+          description: Room contains texts or users, or the refresh token/session is invalid.
+
+  /api/categories/{categoryId}/rooms/{roomId}/texts:
+    get:
+      tags:
+        - Rooms
+      summary: Get texts in room
+      description: Returns all non-deleted texts currently assigned to the specified room, including their authors.
+      operationId: getRoomTexts
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: Room texts successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomText'
+                  
+        '404':
+          description: Room not found.
+
+  /api/categories/{categoryId}/rooms/{roomId}/admin:
+    get:
+      tags:
+        - Rooms
+      summary: Check room administrator status
+      description: Returns whether the authenticated user is a room administrator.
+      operationId: getRoomAdminStatus
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: Room administrator status retrieved.
+          content:
+            application/json:
+              schema:
+                type: boolean
+        '401':
+          description: Authentication required.
+        '404':
+          description: Room or user not found.
+        '422':
+          description: Invalid refresh token or session.
+
+  /api/categories/{categoryId}/rooms/{roomId}/enter:
+    put:
+      tags:
+        - Rooms
+      summary: Enter room
+      description: Assigns the authenticated user to the specified room.
+      operationId: enterRoom
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: Successfully entered the room.
+        '401':
+          description: Authentication required.
+        '404':
+          description: Room or user not found.
+        '422':
+          description: Invalid refresh token or session.
+
+  /api/categories/{categoryId}/rooms/leave:
+    put:
+      tags:
+        - Rooms
+      summary: Leave room
+      description: Removes the authenticated user from their current room. If the user was the room administrator, another user in the room may be promoted.
+      operationId: leaveRoom
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+      responses:
+        '200':
+          description: Successfully left the room.
+        '401':
+          description: Authentication required.
+        '404':
+          description: User not found.
+        '422':
+          description: Invalid refresh token or session.
+
+components:
+
+  securitySchemes:
+
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token used for authentication.
+
+  parameters:
+
+    CategoryId:
+      name: categoryId
+      in: path
+      required: true
+      description: Unique category identifier
+      schema:
+        type: integer
+        format: int32
+        example: 1
+    
+    TextId:
+      name: textId
+      in: path
+      required: true
+      description: Unique text identifier
+      schema:
+        type: integer
+        format: int32
+        example: 10
+    
+    CommentId:
+      name: commentId
+      in: path
+      required: true
+      description: Unique comment identifier
+      schema:
+        type: integer
+        format: int32
+        example: 20
+    
+    RoomId:
+      name: roomId
+      in: path
+      required: true
+      description: Unique room identifier.
+      schema:
+        type: integer
+        format: int32
+
+    PageNumber:
+      name: PageNumber
+      in: query
+      required: true
+      description: Requested page number
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+        example: 1
+
+    PageSize:
+      name: PageSize
+      in: query
+      required: true
+      description: Number of categories returned per page
+      schema:
+        type: integer
+        minimum: 1
+        default: 10
+        example: 10
+
+    RefreshToken:
+      name: RefreshToken
+      in: cookie
+      required: true
+      description: |
+        Refresh token used to validate the user's session.
+        Required by all category modification endpoints.
+      schema:
+        type: string
+
+  schemas:
+
+    CategoryDto:
+      type: object
+      description: Category response representation
+      required:
+        - id
+        - title
+        - description
+        - creationDate
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Unique category identifier
+          example: 1
+        title:
+          type: string
+          description: Category title
+          example: Fantasy
+        description:
+          type: string
+          description: Category description
+          example: Fantasy stories and creative writing.
+        creationDate:
+          type: string
+          format: date-time
+          description: Category creation date in UTC
+          example: '2026-12-20T12:00:00Z'
+
+    PostCategoryDto:
+      type: object
+      description: Data required to create a category
+      required:
+        - title
+        - description
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Category title
+          example: Fantasy
+        description:
+          type: string
+          maxLength: 800
+          description: Category description
+          example: Fantasy stories and creative writing.
+
+    PutCategoryDto:
+      type: object
+      description: Data required to update a category
+      required:
+        - description
+      properties:
+        description:
+          type: string
+          maxLength: 800
+          description: Updated category description
+          example: Updated fantasy writing category.
+    
+    TextDto:
+      type: object
+      description: Text response representation
+      required:
+        - id
+        - title
+        - text
+        - creationDate
+        - categoryId
+        - user
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Unique text identifier
+          example: 10
+
+        title:
+          type: string
+          description: Text title
+          example: The Beginning
+
+        text:
+          type: string
+          description: Text content
+          example: Once upon a time...
+
+        creationDate:
+          type: string
+          format: date-time
+          description: Text creation date in UTC
+          example: '2026-12-20T12:00:00Z'
+
+        categoryId:
+          type: integer
+          format: int32
+          description: Identifier of the category containing the text
+          example: 1
+
+        user:
+          type: string
+          description: Username of the text author
+          example: writer123
+
+        currentRoomId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: |
+            Identifier of the room currently containing the text.
+            Null means the text is not assigned to a room.
+          example: 5
+    
+    PostTextDto:
+      type: object
+      description: Data required to create a text
+      required:
+        - title
+        - text
+      properties:
+        title:
+          type: string
+          description: Title of the new text
+          example: The Beginning
+        
+        text:
+          type: string
+          description: Content of the new text
+          example: Once upon a time...
+        
+        currentRoomId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: |
+            Identifier of the room to which the text will be assigned.
+            The implementation requires the room lookup to succeed.
+          example: 5
+    
+    PutTextDto:
+      type: object
+      description: Data required to update a text
+      required:
+        - title
+        - text
+      properties:
+        title:
+          type: string
+          description: Updated text title
+          example: The Beginning - Revised
+        
+        text:
+          type: string
+          description: Updated text content
+          example: Once upon a time, in a distant kingdom...
+        
+        currentRoomId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: |
+            Identifier of the room to which the text is assigned.
+            Null removes the room assignment.
+          example: 5
+    
+    TextWithComments:
+      type: object
+      description: |
+        Text representation returned by GET /texts/comments.
+        Property names preserve the casing of the anonymous C# object.
+      required:
+        - textId
+        - Text
+        - Title
+        - Username
+        - Comments
+      properties:
+        textId:
+          type: integer
+          format: int32
+          description: Text identifier
+          example: 10
+
+        Text:
+          type: string
+          description: Text content
+          example: Once upon a time...
+
+        Title:
+          type: string
+          description: Text title
+          example: The Beginning
+
+        Username:
+          type: string
+          description: Username of the text author
+          example: writer123
+
+        currentRoomId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: Current room identifier
+          example: 5
+
+        Comments:
+          type: array
+          description: Non-deleted comments associated with the text
+          items:
+            $ref: '#/components/schemas/CommentDto'
+    
+    CommentDto:
+      type: object
+      description: Comment response representation
+      required:
+        - id
+        - commentText
+        - creationDate
+        - textId
+        - authorUser
+      properties:
+        
+        id:
+          type: integer
+          format: int32
+          description: Unique comment identifier
+          example: 20
+        
+        commentText:
+          type: string
+          description: Content of the comment
+          example: This is an interesting story!
+        
+        creationDate:
+          type: string
+          format: date-time
+          description: Comment creation date in UTC
+          example: '2026-12-20T12:30:00Z'
+        
+        textId:
+          type: integer
+          format: int32
+          description: Identifier of the text associated with the comment
+          example: 10
+        
+        authorUser:
+          type: string
+          description: Username of the comment author
+          example: commenter123
+      
+    PostCommentDto:
+      type: object
+      description: Data required to create a comment
+      required:
+        - commentText
+      properties:
+
+        commentText:
+          type: string
+          description: Content of the new comment
+          example: I really enjoyed reading this text!
+          
+    PutCommentDto:
+      type: object
+      description: Data required to update a comment
+      required:
+        - commentText
+      properties:
+
+        commentText:
+          type: string
+          description: Updated comment content
+          example: I enjoyed reading this revised text!
+      
+    RoomDto:
+      type: object
+      required:
+        - id
+        - maxNumUsers
+        - timeLimitMins
+        - creationDate
+        - categoryId
+        - status
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        maxNumUsers:
+          type: integer
+          example: 10
+        timeLimitMins:
+          type: integer
+          example: 10
+        creationDate:
+          type: string
+          format: date-time
+        currentTopic:
+          type:
+            - string
+            - 'null'
+          example: General discussion
+        categoryId:
+          type: integer
+          format: int32
+          example: 2
+        status:
+          type: string
+          example: Waiting
+
+    PutRoomDto:
+      type: object
+      required:
+        - maxNumUsers
+        - timeLimitMins
+        - status
+        - currentTopic
+      properties:
+        maxNumUsers:
+          type: integer
+          example: 10
+        timeLimitMins:
+          type: integer
+          example: 15
+        status:
+          type: string
+          example: Active
+        currentTopic:
+          type:
+            - string
+            - 'null'
+          example: General discussion
+      
+    RoomWithUsers:
+      type: object
+      required:
+        - id
+        - maxNumUsers
+        - timeLimitMins
+        - creationDate
+        - status
+        - users
+      properties:
+        id:
+          type: integer
+          format: int32
+        maxNumUsers:
+          type: integer
+        timeLimitMins:
+          type: integer
+        creationDate:
+          type: string
+          format: date-time
+        status:
+          type: string
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomUser'
+      
+    RoomUser:
+      type: object
+      properties:
+        id:
+          type: string
+          description: User identifier.
+        userName:
+          type:
+            - string
+            - 'null'
+        role:
+          type: string
+          description: First assigned ASP.NET Identity role.
+
+    RoomText:
+      type: object
+      required:
+        - id
+        - title
+        - text
+      properties:
+        id:
+          type: integer
+          format: int32
+        userName:
+          type:
+            - string
+            - 'null'
+        title:
+          type: string
+        text:
+          type: string
+        currentRoomId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+
+    PaginationMetadata:
+      type: object
+      description: |
+        Pagination metadata serialized as JSON in the Pagination
+        response header.
+
+        The exact property names depend on the PaginationMetadata
+        implementation.
+      additionalProperties: true
+      example:
+        currentPage: 1
+        totalPages: 5
+        pageSize: 10
+        totalCount: 45
+        previousPageLink: null
+        nextPageLink: /api/categories?PageNumber=2&PageSize=10
