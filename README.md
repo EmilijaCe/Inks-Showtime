@@ -3,9 +3,9 @@
 ### 1.1 Sistemos paskirtis
 
 Ši platforma yra skirta visiems, kurie trokšta ugdyti savo kūrybiško rašymo įgūdžius, išbandyti save rašymo konkursuose bei viešai atskleisti savo talentą.
-Šioje platformoje bus konkursų kategorijos, kurias galės laisvai kurti arba šalinti administratoriai. Tai gali būti: eilėraščiai, trumpos istorijos, laiškai, haiku ir kt. Žaidėjas (registruotas vartotojas arba svečias), pasirinkęs kategoriją, gali arba prisijungti prie toje kategorijoje esančių kambarių, arba sukurti savo kambarį, kuriame žaidėjai pagal sugalvotą temą ir teksto kategoriją parašys savo tekstus, kuriuos po to jie visi vertins.
-Geriausias tekstas bus patalpinamas į bendrą tos kategorijos "laimėtojų" sąrašą, kurį galės peržiūrėti ir komentuoti visi vartotojai.
-Tokioje sistemoje aktyviai dirbs administratoriai, kurie turės palaikyti tvarką ir uždrausti sukčiauti konkursuose, t.y. ryškiai kopijuoti darbą arba naudoti generatyvinį dirbtinį intelektą.
+Šioje platformoje bus konkursų kategorijos, kurias galės laisvai kurti arba šalinti administratoriai. Tai gali būti: eilėraščiai, trumpos istorijos, laiškai, haiku ir kt.
+Žaidėjas (registruotas vartotojas), pasirinkęs kategoriją, gali arba prisijungti prie toje kategorijoje esančių kambarių, arba sukurti savo kambarį, kuriame žaidėjai pagal sugalvotą temą ir teksto kategoriją parašys savo tekstus, kuriuos po to vertins kambario vadovas. Geriausias tekstas bus patalpinamas į bendrą tos kategorijos "laimėtojų" sąrašą, kurį galės peržiūrėti ir komentuoti visi registruoti vartotojai.
+Tokioje sistemoje aktyviai dirbs administratoriai, kurie turės palaikyti tvarką ir uždrausti sukčiauti konkursuose bei vartoti įžeidžiančią kalbą. Tekstai bei komentarai, pažeidžiantys taisykles, bus šalinami.
 
 ### 1.2. Funkciniai reikalavimai
 
@@ -21,39 +21,35 @@ Tokioje sistemoje aktyviai dirbs administratoriai, kurie turės palaikyti tvark�
 ● Kambario sukūrimas  
 ● Prisijungimas prie kambario  
 ● Teksto kūrimas  
-● Dalyvavimas kambario pokalbyje  
-● Balsavimas  
 ● Komentaro rašymas  
-● Patiktuko uždėjimas ant teksto  
-● Pranešimas apie taisyklių pažeidimus administratoriams
 
 #### Kambario vadovas (laikina rolė):
 
 ● Kambario žaidėjų limito pakeitimas  
 ● Teksto rašymo laiko keitimas  
-● Temos sugalvojimas kiekviename konkurso etape  
-● Laimėtojo nuosprendis lygybių situacijoje  
-● Vadovo teisių perdavimas kitam žaidėjui  
+● Temos sugalvojimas konkurse  
+● Balsavimas  
 
 #### Administratorius:
 
 ● Kategorijos kūrimas  
-● Kategorijos šalinimas  
-● Kiekvieno vartotojo teksto peržiūra kambaryje  
-● Vartotojo nutildymas  
-● Vartotojo šalinimas  
+● Kategorijos šalinimas    
+● Teksto šalinimas  
 ● Komentaro šalinimas  
 
-### 1.3 Diegimo diagrama
+Kiekvienos rolės vartotojai gali atlikti ne tik savo funkcijas, bet ir žemesnių rangų rolių funkcijas. Vienintelė išimtis yra kambario vadovas, kuris negali kurti savo teksto.
 
-Vartotojas per naršyklę ir HTTP protokolo pagalba gali pasiekti sistemą, kuri yra patalpinta linux serveryje. Nginx tarpininkauja tarp kliento ir web serverio. Pagrindiniai skaičiavimai bus atlikti .NET erdvėje. Duomenims saugoti bus naudojama MySQL duomenų bazė.
+### 1.3 Sistemos architektūra
 
-<img width="820" height="484" alt="image" src="https://github.com/user-attachments/assets/40b80a74-34ba-4a66-ba98-f8cd4834fcb8" />
+Vartotojas per naršyklę ir HTTPS protokolo pagalba gali pasiekti sistemą, kuri yra patalpinta Azure linux serveryje. Pagrindiniai skaičiavimai yra atliekami .NET erdvėje. Duomenims saugoti naudojama MySQL duomenų bazė, kuri patalpinta Clever Cloud MySQL serveryje ir kuri pasiekiama su TCP/IP protokolais.
 
-### 2. Pasirinktos technologijos
+<img width="1523" height="503" alt="Screenshot_20261220_230151" src="https://github.com/user-attachments/assets/2c0881d9-bbd5-4716-8a2f-4b44ae9d7297" />
 
-Sistemos talpinimo erdvė: Linux serveris.  
-Reverse Proxy serveris: Nginx.  
-Kliento pusė / Front-end: Javascript kalba ir React biblioteka.  
+
+### 1.4 Pasirinktos technologijos
+
+Sistemos talpinimo erdvė: Azure linux serveris  
+Kliento pusė / Front-end: Javascript kalba ir React bei Material UI bibliotekos.  
 Serverio pusė / Back-end: ASP.NET karkasas, C# kalba.  
 Duomenų bazė: MySQL.  
+Duomenų bazės serverio tiekėjas: Clever Cloud
