@@ -3,7 +3,7 @@ window.onload = function() {
 
   // the following lines will be replaced by docker/configurator, when it runs in a docker-container
   window.ui = SwaggerUIBundle({
-    url: "https://emilijace.github.io/Inks-Showtime/Inks_Showtime.Server/api-spec.yaml",
+    url: "https://github.com/EmilijaCe/Inks-Showtime/blob/main/Inks_Showtime.Server/api-spec.yaml",
     dom_id: '#swagger-ui',
     deepLinking: true,
     presets: [
